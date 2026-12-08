@@ -1,4 +1,4 @@
-﻿<Solution>
+<Solution>
   <Configurations>
     <Platform Name="Any CPU" />
     <Platform Name="x64" />
@@ -13,19 +13,19 @@
     <File Path=".editorconfig" />
   </Folder>
   <Folder Name="/src/">
-    <Project Path="src\Domain\Domain.csproj" Type="Classic C#">
+    <Project Path="src\Domain\Domain.csproj">
       <Configuration Solution="Debug|x64" Project="Debug|Any CPU" />
       <Configuration Solution="Debug|x86" Project="Debug|Any CPU" />
       <Configuration Solution="Release|x64" Project="Release|Any CPU" />
       <Configuration Solution="Release|x86" Project="Release|Any CPU" />
     </Project>
-    <Project Path="src\ServiceDefaults\ServiceDefaults.csproj" Type="Classic C#">
+    <Project Path="src\ServiceDefaults\ServiceDefaults.csproj">
       <Configuration Solution="Debug|x64" Project="Debug|Any CPU" />
       <Configuration Solution="Debug|x86" Project="Debug|Any CPU" />
       <Configuration Solution="Release|x64" Project="Release|Any CPU" />
       <Configuration Solution="Release|x86" Project="Release|Any CPU" />
     </Project>
-    <Project Path="src\WebApi\WebApi.csproj" Type="Classic C#">
+    <Project Path="src\WebApi\WebApi.csproj">
       <Configuration Solution="Debug|x64" Project="Debug|Any CPU" />
       <Configuration Solution="Debug|x86" Project="Debug|Any CPU" />
       <Configuration Solution="Release|x64" Project="Release|Any CPU" />
@@ -33,7 +33,8 @@
     </Project>
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="tests\WebApi.UnitTests\WebApi.UnitTests.csproj" Type="Classic C#">
+    <Project Path="tests/WebApi.IntegrationTests/WebApi.IntegrationTests.csproj" Id="30f8c375-ad90-4790-9d45-e34758f510c2" />
+    <Project Path="tests\WebApi.UnitTests\WebApi.UnitTests.csproj">
       <Configuration Solution="Debug|x64" Project="Debug|Any CPU" />
       <Configuration Solution="Debug|x86" Project="Debug|Any CPU" />
       <Configuration Solution="Release|x64" Project="Release|Any CPU" />
@@ -41,13 +42,13 @@
     </Project>
   </Folder>
   <Folder Name="/tools/">
-    <Project Path="tools\AppHost\AppHost.csproj" Type="Classic C#">
+    <Project Path="tools\AppHost\AppHost.csproj">
       <Configuration Solution="Debug|x64" Project="Debug|Any CPU" />
       <Configuration Solution="Debug|x86" Project="Debug|Any CPU" />
       <Configuration Solution="Release|x64" Project="Release|Any CPU" />
       <Configuration Solution="Release|x86" Project="Release|Any CPU" />
     </Project>
-    <Project Path="tools\Seeder\Seeder.csproj" Type="Classic C#">
+    <Project Path="tools\Seeder\Seeder.csproj">
       <Configuration Solution="Debug|x64" Project="Debug|Any CPU" />
       <Configuration Solution="Debug|x86" Project="Debug|Any CPU" />
       <Configuration Solution="Release|x64" Project="Release|Any CPU" />
