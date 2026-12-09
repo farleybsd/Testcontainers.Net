@@ -1,0 +1,18 @@
+# Image that runs the integration tests. Testcontainers starts SQL Server as a sibling container
+# through the Docker socket mounted by docker-compose.tests.yml; nothing is installed in this image
+# besides the .NET SDK.
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS tests
+WORKDIR /src
+
+# Restore first, so this layer is cached until a project file or package version changes.
+COPY global.json Directory.Build.props Directory.Packages.props ./
+COPY src/Domain/Domain.csproj src/Domain/
+COPY src/ServiceDefaults/ServiceDefaults.csproj src/ServiceDefaults/
+COPY src/WebApi/WebApi.csproj src/WebApi/
+COPY tests/WebApi.IntegrationTests/WebApi.IntegrationTests.csproj tests/WebApi.IntegrationTests/
+RUN dotnet restore tests/WebApi.IntegrationTests/WebApi.IntegrationTests.csproj
+
+COPY . .
+RUN dotnet build tests/WebApi.IntegrationTests -c Release --no-restore
+
+ENTRYPOINT ["dotnet", "test", "tests/WebApi.IntegrationTests", "-c", "Release", "--no-build"]

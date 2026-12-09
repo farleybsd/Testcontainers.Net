@@ -1,0 +1,17 @@
+# Runs the integration tests in a container ("Docker Wormhole" pattern):
+# https://dotnet.testcontainers.org/provisioning/dind/
+#
+#   docker compose -f docker-compose.tests.yml up --build --abort-on-container-exit --exit-code-from integration-tests
+#
+# The socket gives this container control of the host's Docker, so use it on dev machines and CI only.
+services:
+  integration-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile.tests
+    environment:
+      # Needed on Docker Desktop (Windows/Mac) so the tests can reach the SQL Server container's
+      # mapped port. Not needed on Docker Engine on Linux: run with TESTCONTAINERS_HOST_OVERRIDE= to clear it.
+      TESTCONTAINERS_HOST_OVERRIDE: ${TESTCONTAINERS_HOST_OVERRIDE-host.docker.internal}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock

@@ -5,9 +5,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using SSW.VerticalSliceArchitecture.Common.Persistence;
 
-namespace SSW.VerticalSliceArchitecture.IntegrationTests.Features;
+namespace SSW.VerticalSliceArchitecture.IntegrationTests;
 
-public sealed class CustomWebApplicationFactory(MsSqlTests fixture) : WebApplicationFactory<Program>
+public sealed class CustomWebApplicationFactory(string connectionString) : WebApplicationFactory<Program>
 {
     private readonly PendingRequestTracker _tracker = new();
 
@@ -15,7 +15,7 @@ public sealed class CustomWebApplicationFactory(MsSqlTests fixture) : WebApplica
     {
         // The app reads this when it builds the DbContext options, so overriding the setting
         // is enough: the interceptors and retry policy registered in AddInfrastructure stay in place.
-        builder.UseSetting($"ConnectionStrings:{DependencyInjection.ConnectionName}", fixture.ConnectionString);
+        builder.UseSetting($"ConnectionStrings:{DependencyInjection.ConnectionName}", connectionString);
 
         builder.ConfigureServices(services => services.AddSingleton<IStartupFilter>(new TrackingStartupFilter(_tracker)));
     }

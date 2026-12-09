@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+.git/
+.vs/
+.aspire/
+.claude/
+.github/
+docs/
+TestResults/
+**/TestResults/

@@ -6,32 +6,29 @@ using Xunit;
 
 namespace SSW.VerticalSliceArchitecture.IntegrationTests.Features.Hero.CreateHero;
 
-public sealed class CreateHeroEndpointTest : IClassFixture<MsSqlTests>, IAsyncLifetime
+public sealed class CreateHeroEndpointTest : IClassFixture<MsSqlFixture>, IAsyncLifetime
 {
-    private readonly CustomWebApplicationFactory _webApplicationFactory;
+    private readonly MsSqlFixture _fixture;
     private readonly HttpClient _httpClient;
 
-    public CreateHeroEndpointTest(MsSqlTests fixture)
+    public CreateHeroEndpointTest(MsSqlFixture fixture)
     {
-        var clientOptions = new WebApplicationFactoryClientOptions
+        _fixture = fixture;
+        _httpClient = fixture.Factory.CreateClient(new WebApplicationFactoryClientOptions
         {
             AllowAutoRedirect = false,
             BaseAddress = TestSettings.ApiBaseAddress,
-        };
-
-        _webApplicationFactory = new CustomWebApplicationFactory(fixture);
-        _httpClient = _webApplicationFactory.CreateClient(clientOptions);
+        });
     }
 
-    public async ValueTask InitializeAsync() => await _webApplicationFactory.MigrateAsync();
+    public async ValueTask InitializeAsync() => await _fixture.ResetDatabaseAsync();
 
     public async ValueTask DisposeAsync()
     {
-        // The app publishes domain events after the response is sent; let that finish before the host goes away.
-        await _webApplicationFactory.WaitForPendingRequestsAsync();
+        // The app publishes domain events after the response is sent; let that finish before the next test resets the database.
+        await _fixture.Factory.WaitForPendingRequestsAsync();
 
         _httpClient.Dispose();
-        await _webApplicationFactory.DisposeAsync();
     }
 
     [Fact]
